@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BillMaster Pro — Retail Billing System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- ══════════════════════════════════════════ SIDEBAR ══════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <path d="M16 10a4 4 0 01-8 0" />
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">BillMaster</span>
+        <span class="brand-tag">Pro</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-section="dashboard" onclick="showSection('dashboard')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" />
+          <rect x="14" y="3" width="7" height="7" />
+          <rect x="14" y="14" width="7" height="7" />
+          <rect x="3" y="14" width="7" height="7" />
+        </svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-section="billing" onclick="showSection('billing')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+          <polyline points="14,2 14,8 20,8" />
+          <line x1="16" y1="13" x2="8" y2="13" />
+          <line x1="16" y1="17" x2="8" y2="17" />
+          <polyline points="10,9 9,9 8,9" />
+        </svg>
+        <span>New Bill</span>
+      </button>
+      <button class="nav-item" data-section="paid" onclick="showSection('paid')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20,6 9,17 4,12" />
+        </svg>
+        <span>Paid Bills</span>
+        <span class="nav-badge paid-count">0</span>
+      </button>
+      <button class="nav-item" data-section="pending" onclick="showSection('pending')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12,6 12,12 16,14" />
+        </svg>
+        <span>Pending Bills</span>
+        <span class="nav-badge pending-count">0</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-toggle" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2">
+          <circle cx="12" cy="12" r="5" />
+          <line x1="12" y1="1" x2="12" y2="3" />
+          <line x1="12" y1="21" x2="12" y2="23" />
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+          <line x1="1" y1="12" x2="3" y2="12" />
+          <line x1="21" y1="12" x2="23" y2="12" />
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+        </svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+        </svg>
+        <span>Dark Mode</span>
+      </button>
+      <button class="btn btn-primary" style="margin-left: 25px; height: 28px;" onclick="logout()">
+        Logout
+      </button>
+
+    </div>
+  </aside>
+
+  <!-- Mobile top bar -->
+  <header class="mobile-header">
+    <button class="hamburger" onclick="toggleSidebar()">
+      <span></span><span></span><span></span>
+    </button>
+    <span class="mobile-title">BillMaster Pro</span>
+    <button class="dark-toggle-mobile" onclick="toggleDarkMode()">
+      <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2">
+        <circle cx="12" cy="12" r="5" />
+        <line x1="12" y1="1" x2="12" y2="3" />
+        <line x1="12" y1="21" x2="12" y2="23" />
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+        <line x1="1" y1="12" x2="3" y2="12" />
+        <line x1="21" y1="12" x2="23" y2="12" />
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+      </svg>
+      <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2">
+        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+      </svg>
+    </button>
+  </header>
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <!-- ══════════════════════════════════════════ MAIN CONTENT ══════════════════════════════════════════ -->
+  <main class="main-content">
+
+    <!-- ─────────────── DASHBOARD ─────────────── -->
+    <section id="section-dashboard" class="section active">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Dashboard</h1>
+          <p class="section-sub">Welcome back — here's your store at a glance.</p>
+        </div>
+        <button class="btn btn-primary" onclick="showSection('billing')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          New Bill
+        </button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card revenue">
+          <div class="stat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23" />
+              <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Total Revenue</span>
+            <span class="stat-value" id="statRevenue">₹0.00</span>
+          </div>
+          <div class="stat-trend up" id="statRevenueTrend"></div>
+        </div>
+        <div class="stat-card paid-stat">
+          <div class="stat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20,6 9,17 4,12" />
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Paid Bills</span>
+            <span class="stat-value" id="statPaid">0</span>
+          </div>
+        </div>
+        <div class="stat-card pending-stat">
+          <div class="stat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12,6 12,12 16,14" />
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Pending Bills</span>
+            <span class="stat-value" id="statPending">0</span>
+          </div>
+        </div>
+        <div class="stat-card today-stat">
+          <div class="stat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Today's Sales</span>
+            <span class="stat-value" id="statToday">₹0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent transactions -->
+      <div class="card mt-6">
+        <div class="card-header">
+          <h3 class="card-title">Recent Transactions</h3>
+          <button class="btn btn-ghost btn-sm" onclick="showSection('paid')">View All</button>
+        </div>
+        <div id="recentTransactions" class="recent-list">
+          <div class="empty-state">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+              <polyline points="14,2 14,8 20,8" />
+            </svg>
+            <p>No transactions yet. Create your first bill!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────── NEW BILL ─────────────── -->
+    <section id="section-billing" class="section">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">New Bill</h1>
+          <p class="section-sub">Create a customer invoice quickly.</p>
+        </div>
+        <div class="invoice-badge">INV-<span id="previewInvoiceNum">----</span></div>
+      </div>
+
+      <div class="billing-layout">
+        <!-- Customer Details -->
+        <div class="card billing-card">
+          <div class="card-header">
+            <h3 class="card-title">Customer Details</h3>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Customer Name <span class="required">*</span></label>
+              <input type="text" id="custName" class="form-input" placeholder="Enter customer name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mobile Number</label>
+              <input type="tel" id="custMobile" class="form-input" placeholder="e.g. 9876543210" maxlength="10" />
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Bill Date &amp; Time</label>
+              <input type="text" id="billDate" class="form-input" readonly />
+            </div>
+          </div>
+        </div>
+
+        <!-- Items -->
+        <div class="card billing-card">
+          <div class="card-header">
+            <h3 class="card-title">Items</h3>
+            <button class="btn btn-outline btn-sm" onclick="addItem()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              Add Item
+            </button>
+          </div>
+
+          <!-- Items header row -->
+          <div class="items-header">
+            <span>Item Name</span>
+            <span>Qty</span>
+            <span>Price/Unit</span>
+            <span>Total</span>
+            <span></span>
+          </div>
+
+          <div id="itemsContainer" class="items-container">
+            <!-- Items injected here -->
+          </div>
+
+          <!-- Totals -->
+          <div class="totals-section">
+            <div class="totals-row">
+              <span>Subtotal</span>
+              <span id="subtotalDisplay">₹0.00</span>
+            </div>
+            <div class="totals-row grand">
+              <span>Grand Total</span>
+              <span id="grandTotalDisplay">₹0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="billing-actions">
+          <button class="btn btn-success btn-lg" onclick="saveBill('paid')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20,6 9,17 4,12" />
+            </svg>
+            PAID
+          </button>
+          <button class="btn btn-warning btn-lg" onclick="saveBill('pending')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12,6 12,12 16,14" />
+            </svg>
+            PENDING
+          </button>
+          <button class="btn btn-ghost btn-lg" onclick="clearBillingForm()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="1,4 1,10 7,10" />
+              <path d="M3.51 15a9 9 0 102.13-9.36L1 10" />
+            </svg>
+            Clear
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────── PAID BILLS ─────────────── -->
+    <section id="section-paid" class="section">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Paid Bills</h1>
+          <p class="section-sub">All completed transactions.</p>
+        </div>
+        <div class="revenue-badge">Revenue: <span id="paidRevenue">₹0.00</span></div>
+      </div>
+
+      <div class="search-bar-wrap">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input type="text" id="paidSearch" class="search-input" placeholder="Search by name, date or invoice…"
+            oninput="renderPaidBills()" />
+        </div>
+      </div>
+
+      <div id="paidBillsList" class="bills-list">
+        <!-- Injected -->
+      </div>
+    </section>
+
+    <!-- ─────────────── PENDING BILLS ─────────────── -->
+    <section id="section-pending" class="section">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Pending Bills</h1>
+          <p class="section-sub">Outstanding payments to collect.</p>
+        </div>
+        <div class="pending-amount-badge">Pending: <span id="pendingAmount">₹0.00</span></div>
+      </div>
+
+      <div class="search-bar-wrap">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input type="text" id="pendingSearch" class="search-input" placeholder="Search by customer name…"
+            oninput="renderPendingBills()" />
+        </div>
+      </div>
+
+      <div id="pendingBillsList" class="bills-list">
+        <!-- Injected -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════ INVOICE MODAL ══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="invoiceModal">
+    <div class="modal invoice-modal">
+      <div class="modal-actions-bar no-print">
+        <button class="btn btn-primary" onclick="printInvoice()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6,9 6,2 18,2 18,9" />
+            <path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          Print / Save PDF
+        </button>
+        <button class="btn btn-ghost" onclick="closeModal()">Close</button>
+      </div>
+      <div id="invoiceContent" class="invoice-print-area">
+        <!-- Invoice injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ BILL DETAIL MODAL ══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal detail-modal">
+      <div class="modal-header no-print">
+        <h3 id="detailModalTitle">Bill Details</h3>
+        <button class="modal-close" onclick="closeDetailModal()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div id="detailContent" class="detail-content">
+        <!-- Detail injected -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ CONFIRM DIALOG ══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal confirm-modal">
+      <div class="confirm-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="3,6 5,6 21,6" />
+          <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2" />
+        </svg>
+      </div>
+      <h3 class="confirm-title">Delete Record?</h3>
+      <p class="confirm-msg" id="confirmMsg">This action cannot be undone.</p>
+      <div class="confirm-actions">
+        <button class="btn btn-danger" id="confirmYesBtn">Delete</button>
+        <button class="btn btn-ghost" onclick="closeConfirm()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="script.js"></script>
+</body>
+
+</html>
